@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="white">
+<head>
+  <meta charset="UTF-8" />
+  <title>GOC Mock Exam</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <style>
+    :root,
+    [data-theme="white"] {
+      --bg-page: #ffffff;
+      --bg-surface: #f7f7f9;
+      --bg-surface-hover: #eef2f7;
+      --bg-card: #ffffff;
+      --bg-header-th: #f2f2f2;
+      --bg-disabled: #f4f4f6;
+      --bg-submitted: #eef5fc;
+      --bg-wrong-card: #fffafa;
+      --bg-modal-overlay: rgba(0, 0, 0, 0.45);
+      --text-primary: #111111;
+      --text-secondary: #4f5560;
+      --text-muted: #7a808c;
+      --text-submitted: #1a4d80;
+      --border-strong: #888888;
+      --border-subtle: #d6d8de;
+      --border-divider: #e5e7eb;
+      --btn-border: #444444;
+      --btn-hover: #eef4ff;
+      --accent-bg: #1a56db;
+      --accent-border: #1545b0;
+      --accent-text: #ffffff;
+      --pass-bg: #1e7e34;
+      --pass-text: #ffffff;
+      --pass-inline: #1e7e34;
+      --fail-bg: #c82333;
+      --fail-text: #ffffff;
+      --fail-inline: #c82333;
+      --shadow-modal: 0 8px 24px rgba(0, 0, 0, 0.22);
+      --swatch-border: rgba(0, 0, 0, 0.22);
+    }
+
+    [data-theme="sepia"] {
+      --bg-page: #f8f1e3;
+      --bg-surface: #efe5d1;
+      --bg-surface-hover: #e7dac0;
+      --bg-card: #fbf6ec;
+      --bg-header-th: #e9ddc5;
+      --bg-disabled: #ebe1cd;
+      --bg-submitted: #e4ecf2;
+      --bg-wrong-card: #fdf3f0;
+      --bg-modal-overlay: rgba(58, 43, 22, 0.45);
+      --text-primary: #3b2e1e;
+      --text-secondary: #63513a;
+      --text-muted: #8a765c;
+      --text-submitted: #244e70;
+      --border-strong: #9c8668;
+      --border-subtle: #d6c5a7;
+      --border-divider: #e3d5bc;
+      --btn-border: #6e593e;
+      --btn-hover: #e6d8be;
+      --accent-bg: #8a5319;
+      --accent-border: #6d4112;
+      --accent-text: #fffaf0;
+      --pass-bg: #237438;
+      --pass-text: #ffffff;
+      --pass-inline: #237438;
+      --fail-bg: #b52b27;
+      --fail-text: #ffffff;
+      --fail-inline: #b52b27;
+      --shadow-modal: 0 8px 24px rgba(58, 43, 22, 0.24);
+      --swatch-border: rgba(59, 46, 30, 0.28);
+    }
+
+    [data-theme="gray"] {
+      --bg-page: #3a3d42;
+      --bg-surface: #454950;
+      --bg-surface-hover: #50555e;
+      --bg-card: #41454c;
+      --bg-header-th: #32353a;
+      --bg-disabled: #34373c;
+      --bg-submitted: #354759;
+      --bg-wrong-card: #49393c;
+      --bg-modal-overlay: rgba(15, 17, 20, 0.6);
+      --text-primary: #eceef2;
+      --text-secondary: #c7cdd6;
+      --text-muted: #9aa2ae;
+      --text-submitted: #9ec5eb;
+      --border-strong: #6c727d;
+      --border-subtle: #565b64;
+      --border-divider: #4c515a;
+      --btn-border: #9aa2ae;
+      --btn-hover: #4e535c;
+      --accent-bg: #4b83d8;
+      --accent-border: #3a6bb5;
+      --accent-text: #ffffff;
+      --pass-bg: #258a3e;
+      --pass-text: #ffffff;
+      --pass-inline: #5cd67b;
+      --fail-bg: #c93240;
+      --fail-text: #ffffff;
+      --fail-inline: #ff7b88;
+      --shadow-modal: 0 10px 28px rgba(0, 0, 0, 0.45);
+      --swatch-border: rgba(255, 255, 255, 0.28);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #141518;
+      --bg-surface: #1d1f24;
+      --bg-surface-hover: #262930;
+      --bg-card: #191b20;
+      --bg-header-th: #202329;
+      --bg-disabled: #17191d;
+      --bg-submitted: #1c2c3d;
+      --bg-wrong-card: #26191c;
+      --bg-modal-overlay: rgba(0, 0, 0, 0.72);
+      --text-primary: #e6e8ed;
+      --text-secondary: #b4bac6;
+      --text-muted: #7f8694;
+      --text-submitted: #85b8eb;
+      --border-strong: #494e59;
+      --border-subtle: #2e323b;
+      --border-divider: #262930;
+      --btn-border: #7f8694;
+      --btn-hover: #252830;
+      --accent-bg: #3b78d8;
+      --accent-border: #2c5fb0;
+      --accent-text: #ffffff;
+      --pass-bg: #1f7d36;
+      --pass-text: #ffffff;
+      --pass-inline: #57cf75;
+      --fail-bg: #bd2b3a;
+      --fail-text: #ffffff;
+      --fail-inline: #ff7583;
+      --shadow-modal: 0 10px 30px rgba(0, 0, 0, 0.65);
+      --swatch-border: rgba(255, 255, 255, 0.28);
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      background: var(--bg-page);
+      margin: 20px 28px;
+      text-align: left;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 0 0 14px 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .exam-logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    h1.exam-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+    }
+
+    .theme-label {
+      font-size: 11px;
+      font-weight: bold;
+      color: var(--text-secondary);
+      margin-right: 2px;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: bold;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-surface-hover);
+    }
+
+    .theme-btn.active {
+      color: var(--text-primary);
+      background: var(--bg-card);
+      border-color: var(--border-strong);
+    }
+
+    .theme-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid var(--swatch-border);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .swatch-white { background: #ffffff; }
+    .swatch-sepia { background: #f5ebd6; }
+    .swatch-gray  { background: #525760; }
+    .swatch-dark  { background: #16181c; }
+
+    button,
+    input,
+    select {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+
+    input[type="number"] {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      padding: 2px 5px;
+    }
+
+    .toolbar {
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-heading {
+      font-size: 13px;
+      font-weight: bold;
+      margin: 14px 0 6px 0;
+      color: var(--text-primary);
+    }
+
+    /* Side-by-side layout for GELLY and TEKNIK tables */
+    .tables-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 28px;
+      margin-top: 10px;
+    }
+
+    .table-column {
+      flex: 1 1 420px;
+      max-width: 620px;
+      min-width: 300px;
+    }
+
+    .group-title {
+      font-size: 13px;
+      font-weight: bold;
+      margin: 0 0 8px 0;
+      color: var(--text-primary);
+    }
+
+    table.section-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      background: var(--bg-card);
+    }
+
+    table.section-table th,
+    table.section-table td {
+      border: 1px solid var(--border-strong);
+      padding: 8px 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    table.section-table th {
+      background-color: var(--bg-header-th);
+      font-weight: bold;
+      color: var(--text-primary);
+    }
+
+    .group-progress {
+      font-weight: bold;
+      margin-top: 6px;
+    }
+
+    .group-summary {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .comp-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--btn-border);
+      padding: 4px 10px;
+      cursor: pointer;
+      font-weight: bold;
+      color: var(--text-primary);
+      border-radius: 3px;
+    }
+
+    .comp-btn:hover:not(:disabled) {
+      background-color: var(--btn-hover);
+    }
+
+    /* Greyed-out submitted section (no retake) */
+    .comp-btn:disabled,
+    .comp-submitted {
+      color: var(--text-muted) !important;
+      border-color: var(--border-subtle) !important;
+      background-color: var(--bg-disabled) !important;
+      cursor: not-allowed;
+      text-decoration: none;
+    }
+
+    /* Status Cell States */
+    .status-cell {
+      font-weight: bold;
+      width: 190px;
+      text-align: center !important;
+    }
+
+    .cell-pending {
+      color: var(--text-secondary);
+      background-color: var(--bg-card);
+    }
+
+    .cell-submitted {
+      color: var(--text-submitted);
+      background-color: var(--bg-submitted);
+    }
+
+    /* Full box green on pass, red on fail once all sections in that group are finished */
+    .cell-passed {
+      background-color: var(--pass-bg) !important;
+      color: var(--pass-text) !important;
+    }
+
+    .cell-failed {
+      background-color: var(--fail-bg) !important;
+      color: var(--fail-text) !important;
+    }
+
+    /* Increased spacing between questions */
+    .question-block {
+      margin-bottom: 26px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-divider);
+    }
+
+    .question-text {
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .choice-label {
+      display: block;
+      font-size: 12px;
+      margin: 5px 0;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .choice-label input[type="radio"] {
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+
+    #submit-btn,
+    #reset-all-btn,
+    #back-from-review-btn {
+      margin-top: 10px;
+      padding: 6px 16px;
+      cursor: pointer;
+      background: var(--bg-surface);
+      border: 1px solid var(--btn-border);
+      border-radius: 3px;
+      color: var(--text-primary);
+    }
+
+    #back-from-review-btn {
+      margin-top: 0;
+      padding: 4px 12px;
+    }
+
+    #submit-btn:hover,
+    #reset-all-btn:hover,
+    #back-from-review-btn:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    .result-pass-text {
+      color: var(--pass-inline);
+      font-weight: bold;
+    }
+
+    .result-fail-text {
+      color: var(--fail-inline);
+      font-weight: bold;
+    }
+
+    .review-wrong-btn {
+      margin-left: 10px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-weight: bold;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--btn-border);
+      border-radius: 3px;
+    }
+
+    .review-wrong-btn:hover {
+      background-color: var(--bg-surface-hover);
+    }
+
+    .wrong-review-card {
+      margin-bottom: 20px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--fail-bg);
+      background-color: var(--bg-wrong-card);
+      border-radius: 3px;
+    }
+
+    .review-sec-badge {
+      font-size: 11px;
+      font-weight: bold;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .ans-wrong {
+      color: var(--fail-inline);
+      font-weight: bold;
+      margin-top: 6px;
+    }
+
+    .ans-correct {
+      color: var(--pass-inline);
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Custom Modal Dialog */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-modal-overlay);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 20px 24px;
+      width: 340px;
+      max-width: 90%;
+      box-shadow: var(--shadow-modal);
+    }
+
+    .modal-title {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .modal-body {
+      margin-bottom: 18px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .modal-actions {
+      text-align: right;
+    }
+
+    .modal-actions button {
+      padding: 5px 14px;
+      margin-left: 8px;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+
+    #modal-cancel-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--btn-border);
+      color: var(--text-primary);
+    }
+
+    #modal-cancel-btn:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    .modal-confirm-btn {
+      background-color: var(--accent-bg);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: SECTION SELECTOR -->
+  <div id="page-sections">
+    <div class="header-bar">
+      <div class="header-brand">
+        <!-- Replace logo.png with your logo file path if desired; hides automatically if missing -->
+        <img src="logo.png" alt="Logo" class="exam-logo" onerror="this.style.display='none'" />
+        <h1 class="exam-title">GOC Mock Exam</h1>
+      </div>
+      <div class="theme-switcher" role="group" aria-label="Reading theme">
+        <span class="theme-label">Theme:</span>
+        <button type="button" class="theme-btn active" data-theme-choice="white" aria-pressed="true">
+          <span class="theme-swatch swatch-white" aria-hidden="true"></span>White
+        </button>
+        <button type="button" class="theme-btn" data-theme-choice="sepia" aria-pressed="false">
+          <span class="theme-swatch swatch-sepia" aria-hidden="true"></span>Sepia
+        </button>
+        <button type="button" class="theme-btn" data-theme-choice="gray" aria-pressed="false">
+          <span class="theme-swatch swatch-gray" aria-hidden="true"></span>Gray
+        </button>
+        <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">
+          <span class="theme-swatch swatch-dark" aria-hidden="true"></span>Dark
+        </button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <label><input type="checkbox" id="shuffle-q" checked /> Shuffle Questions</label>
+      &nbsp;
+      <label><input type="checkbox" id="shuffle-c" checked /> Shuffle Choices</label>
+      &nbsp;
+      <label>Limit per section: <input type="number" id="limit-input" min="1" placeholder="All" style="width: 55px;" /></label>
+      &nbsp;
+      <button type="button" id="reset-all-btn">Reset All Progress</button>
+    </div>
+
+    <div class="section-heading">Select Competence Section (Passing Grade: 70% per Section)</div>
+    <div id="loader-status" style="margin-bottom: 10px; font-style: italic; color: var(--text-secondary);"></div>
+
+    <div class="tables-grid">
+      <!-- LEFT TABLE: GELLY -->
+      <div class="table-column">
+        <div class="group-title">GELLY</div>
+        <table class="section-table">
+          <thead>
+            <tr>
+              <th>Competence</th>
+              <th style="width: 190px; text-align: center;">Status / Result</th>
+            </tr>
+          </thead>
+          <tbody id="gelly-table-body"></tbody>
+        </table>
+        <div id="gelly-progress" class="group-progress"></div>
+        <div id="gelly-summary" class="group-summary hidden"></div>
+      </div>
+
+      <!-- RIGHT TABLE: TEKNIK -->
+      <div class="table-column">
+        <div class="group-title">TEKNIK</div>
+        <table class="section-table">
+          <thead>
+            <tr>
+              <th>Competence</th>
+              <th style="width: 190px; text-align: center;">Status / Result</th>
+            </tr>
+          </thead>
+          <tbody id="teknik-table-body"></tbody>
+        </table>
+        <div id="teknik-progress" class="group-progress"></div>
+        <div id="teknik-summary" class="group-summary hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: SINGLE-SECTION EXAM VIEW -->
+  <div id="page-exam" class="hidden">
+    <div class="toolbar">
+      <span id="active-section-title" style="font-weight: bold;"></span>
+      &nbsp;&nbsp;|&nbsp;&nbsp;
+      <span>Finish all questions and click Submit below.</span>
+    </div>
+
+    <form id="exam-form">
+      <div id="questions-container"></div>
+      <button type="submit" id="submit-btn">Submit Section</button>
+    </form>
+  </div>
+
+  <!-- PAGE 3: REVIEW INCORRECT ANSWERS -->
+  <div id="page-review" class="hidden">
+    <div class="toolbar">
+      <button type="button" id="back-from-review-btn">← Back to Results</button>
+      &nbsp;&nbsp;|&nbsp;&nbsp;
+      <span id="review-header-title" style="font-weight: bold;">Incorrect Answers Review</span>
+    </div>
+    <div id="review-container"></div>
+  </div>
+
+  <!-- CUSTOM CONFIRMATION MODAL -->
+  <div id="confirm-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-title">Confirm Submission</div>
+      <div class="modal-body" id="modal-message">
+        Are you sure you want to submit this section? You will not be able to retake it once submitted.
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel-btn">Cancel</button>
+        <button type="button" id="modal-confirm-btn" class="modal-confirm-btn">CLASH ON!</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const THEME_STORAGE_KEY = "goc_mock_exam_theme_v1";
+    const VALID_THEMES = ["white", "sepia", "gray", "dark"];
+
+    function applyTheme(themeName) {
+      const chosen = VALID_THEMES.includes(themeName) ? themeName : "white";
+      document.documentElement.setAttribute("data-theme", chosen);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, chosen);
+      } catch (e) {}
+
+      document.querySelectorAll(".theme-btn").forEach((btn) => {
+        const isActive = btn.getAttribute("data-theme-choice") === chosen;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
+    function loadSavedTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved && VALID_THEMES.includes(saved)) return saved;
+      } catch (e) {}
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        return "dark";
+      }
+      return "white";
+    }
+
+    document.querySelectorAll(".theme-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyTheme(btn.getAttribute("data-theme-choice"));
+      });
+    });
+
+    applyTheme(loadSavedTheme());
+
+    const PASSING_THRESHOLD = 70;
+    const STORAGE_KEY = "goc_mock_exam_progress_v3";
+    const QUESTIONS_FOLDER = "questions";
+
+    const SECTION_GROUPS = {
+      GELLY: [
+        { label: "GELLY GOC C1-1", file: "GELLY GOC C1-1.csv" },
+        { label: "GELLY GOC C1-2", file: "GELLY GOC C1-2.csv" },
+        { label: "GELLY GOC C1-3", file: "GELLY GOC C1-3.csv" },
+        { label: "GELLY GOC C1-4", file: "GELLY GOC C1-4.csv" },
+        { label: "GELLY GOC C1-5", file: "GELLY GOC C1-5.csv" },
+        { label: "GELLY GOC C1-6", file: "GELLY GOC C1-6.csv" },
+        { label: "GELLY GOC C1 ADDITIONAL", file: "GELLY GOC C1 ADDITIONAL.csv" },
+        { label: "GELLY GOC C1 COMPLETE", file: "GELLY GOC C1 COMPLETE.csv" },
+        { label: "GELLY GOC C2", file: "GELLY GOC C2.csv" },
+        { label: "GELLY GOC C2 ADDITIONAL", file: "GELLY GOC C2 ADDITIONAL.csv" },
+        { label: "GELLY GOC EXTRA", file: "GELLY GOC EXTRA.csv" }
+      ],
+      TEKNIK: [
+        { label: "TEKNIK GOC C1-1", file: "TEKNIK GOC C1-1.csv" },
+        { label: "TEKNIK GOC C1-2", file: "TEKNIK GOC C1-2.csv" },
+        { label: "TEKNIK GOC C1-3", file: "TEKNIK GOC C1-3.csv" },
+        { label: "TEKNIK GOC C1-4", file: "TEKNIK GOC C1-4.csv" },
+        { label: "TEKNIK GOC C1-5", file: "TEKNIK GOC C1-5.csv" },
+        { label: "TEKNIK GOC C1-6", file: "TEKNIK GOC C1-6.csv" },
+        { label: "TEKNIK GOC C2", file: "TEKNIK GOC C2.csv" }
+      ]
+    };
+
+    const ALL_SECTIONS = [
+      ...SECTION_GROUPS.GELLY.map((s) => ({ ...s, group: "GELLY" })),
+      ...SECTION_GROUPS.TEKNIK.map((s) => ({ ...s, group: "TEKNIK" }))
+    ];
+
+    let QUESTION_BANK = [];
+    let failedCsvFiles = [];
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(resultsBySection));
+      } catch (e) {
+        // Ignore storage quota/privacy errors
+      }
+    }
+
+    let resultsBySection = loadProgress();
+    let currentSectionLabel = null;
+    let activeExamQuestions = [];
+    let isCurrentSubmitted = false;
+
+    function parseCSV(text) {
+      const cleanText = text.replace(/^\uFEFF/, "");
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < cleanText.length; i++) {
+        const ch = cleanText[i];
+        const next = cleanText[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(field.trim());
+            field = "";
+          } else if (ch === "\r" && next === "\n") {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = "";
+            i++;
+          } else if (ch === "\n" || ch === "\r") {
+            row.push(field.trim());
+            rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += ch;
+          }
+        }
+      }
+
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        rows.push(row);
+      }
+
+      return rows.filter((r) => r.some((cell) => cell !== ""));
+    }
+
+    function resolveAnswerIndex(rawAns, opts) {
+      if (!rawAns) return 0;
+      const trimmed = String(rawAns).trim();
+      const upper = trimmed.toUpperCase();
+
+      if (/^[A-Z]$/.test(upper)) {
+        const idx = upper.charCodeAt(0) - 65;
+        if (idx >= 0 && idx < opts.length) return idx;
+      }
+
+      if (/^\d+$/.test(trimmed)) {
+        const num = parseInt(trimmed, 10);
+        if (num >= 1 && num <= opts.length) return num - 1;
+        if (num === 0 && opts.length > 0) return 0;
+      }
+
+      const exactIdx = opts.findIndex((o) => o.toLowerCase() === trimmed.toLowerCase());
+      if (exactIdx !== -1) return exactIdx;
+
+      return 0;
+    }
+
+    function rowsToQuestions(rows, secLabel) {
+      if (!rows || rows.length === 0) return [];
+
+      const header = rows[0].map((h) => h.toLowerCase().replace(/[^a-z0-9]/g, ""));
+      const hasHeader = header.some((h) =>
+        ["question", "q", "prompt", "option1", "optiona", "choice1", "choicea", "answer", "ans", "correct"].includes(h)
+      );
+
+      const dataRows = hasHeader ? rows.slice(1) : rows;
+      const parsed = [];
+
+      for (const r of dataRows) {
+        let qText = "";
+        let opts = [];
+        let rawAns = "";
+
+        if (hasHeader) {
+          const getByKeys = (keys) => {
+            for (const k of keys) {
+              const idx = header.indexOf(k);
+              if (idx !== -1 && r[idx] !== undefined && r[idx] !== "") return r[idx];
+            }
+            return "";
+          };
+
+          qText = getByKeys(["question", "q", "prompt", "text"]);
+          const o1 = getByKeys(["option1", "optiona", "choice1", "choicea", "a", "opt1"]);
+          const o2 = getByKeys(["option2", "optionb", "choice2", "choiceb", "b", "opt2"]);
+          const o3 = getByKeys(["option3", "optionc", "choice3", "choicec", "c", "opt3"]);
+          const o4 = getByKeys(["option4", "optiond", "choice4", "choiced", "d", "opt4"]);
+          const o5 = getByKeys(["option5", "optione", "choice5", "choicee", "e", "opt5"]);
+          opts = [o1, o2, o3, o4, o5].filter((o) => o !== "");
+          rawAns = getByKeys(["answer", "ans", "correct", "correctanswer", "key"]);
+        } else {
+          qText = r[0] || "";
+          opts = r.slice(1, -1).filter((o) => o !== "");
+          rawAns = r[r.length - 1] || "";
+        }
+
+        if (!qText || opts.length < 2) continue;
+
+        parsed.push({
+          sec: secLabel,
+          q: qText,
+          opts,
+          ans: resolveAnswerIndex(rawAns, opts)
+        });
+      }
+
+      return parsed;
+    }
+
+    async function loadAllCsvQuestions() {
+      const statusEl = document.getElementById("loader-status");
+      statusEl.textContent = "Loading question banks from questions/...";
+      failedCsvFiles = [];
+
+      const results = await Promise.all(
+        ALL_SECTIONS.map(async (item) => {
+          const url = encodeURI(`${QUESTIONS_FOLDER}/${item.file}`);
+          try {
+            const resp = await fetch(url);
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const text = await resp.text();
+            const rows = parseCSV(text);
+            return rowsToQuestions(rows, item.label);
+          } catch (err) {
+            failedCsvFiles.push(item.file);
+            return [];
+          }
+        })
+      );
+
+      QUESTION_BANK = results.flat();
+
+      if (failedCsvFiles.length > 0) {
+        statusEl.innerHTML = `<span class="result-fail-text">Could not load ${failedCsvFiles.length} CSV file(s):</span> ${failedCsvFiles.join(", ")}. (If opening locally, use a local server instead of file://.)`;
+      } else {
+        statusEl.textContent = `Loaded ${QUESTION_BANK.length} questions across ${ALL_SECTIONS.length} CSV files.`;
+      }
+
+      renderSectionHub();
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getQuestionsForSection(secName) {
+      const matching = QUESTION_BANK.filter((item) => item.sec === secName);
+      const shuffleQ = document.getElementById("shuffle-q").checked;
+      const shuffleC = document.getElementById("shuffle-c").checked;
+      const limitVal = parseInt(document.getElementById("limit-input").value, 10);
+
+      let pool = shuffleQ ? shuffleArray(matching) : [...matching];
+      if (!isNaN(limitVal) && limitVal > 0) {
+        pool = pool.slice(0, limitVal);
+      }
+
+      return pool.map((item) => {
+        const mappedOptions = item.opts.map((text, idx) => ({
+          text,
+          isCorrect: idx === item.ans
+        }));
+        return {
+          q: item.q,
+          options: shuffleC ? shuffleArray(mappedOptions) : mappedOptions
+        };
+      });
+    }
+
+    function isGroupComplete(groupName) {
+      const sections = SECTION_GROUPS[groupName] || [];
+      return sections.length > 0 && sections.every((s) => Boolean(resultsBySection[s.label]));
+    }
+
+    function renderGroupTable(groupName, tbodyId, progressId, summaryId) {
+      const sections = SECTION_GROUPS[groupName];
+      const tbody = document.getElementById(tbodyId);
+      tbody.innerHTML = "";
+
+      const completedCount = sections.filter((s) => Boolean(resultsBySection[s.label])).length;
+      const totalInGroup = sections.length;
+      const groupDone = completedCount === totalInGroup;
+
+      sections.forEach((secObj) => {
+        const secName = secObj.label;
+        const tr = document.createElement("tr");
+        const result = resultsBySection[secName];
+        const secQuestionCount = QUESTION_BANK.filter((q) => q.sec === secName).length;
+
+        const tdComp = document.createElement("td");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "comp-btn";
+        btn.textContent = secName;
+
+        if (result) {
+          btn.disabled = true;
+          btn.classList.add("comp-submitted");
+        } else {
+          btn.addEventListener("click", () => startSection(secName));
+        }
+        tdComp.appendChild(btn);
+
+        const tdStatus = document.createElement("td");
+        tdStatus.className = "status-cell";
+
+        if (!result) {
+          tdStatus.classList.add("cell-pending");
+          tdStatus.textContent = "Not Started";
+        } else if (!groupDone) {
+          tdStatus.classList.add("cell-submitted");
+          tdStatus.textContent = "Submitted";
+        } else {
+          if (result.passed) {
+            tdStatus.classList.add("cell-passed");
+            tdStatus.textContent = `PASSED (${result.score}/${result.total} - ${result.pct.toFixed(1)}%)`;
+          } else {
+            tdStatus.classList.add("cell-failed");
+            tdStatus.textContent = `FAILED (${result.score}/${result.total} - ${result.pct.toFixed(1)}%)`;
+          }
+        }
+
+        tr.appendChild(tdComp);
+        tr.appendChild(tdStatus);
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById(progressId).textContent =
+        `${groupName} Completed: ${completedCount} of ${totalInGroup}`;
+
+      const summaryEl = document.getElementById(summaryId);
+      if (groupDone) {
+        let totalScore = 0;
+        let totalItems = 0;
+        let allPassed = true;
+        let totalWrong = 0;
+
+        sections.forEach((secObj) => {
+          const r = resultsBySection[secObj.label];
+          totalScore += r.score;
+          totalItems += r.total;
+          totalWrong += r.wrongItems ? r.wrongItems.length : 0;
+          if (!r.passed) allPassed = false;
+        });
+
+        const pct = totalItems > 0 ? (totalScore / totalItems) * 100 : 0;
+        summaryEl.classList.remove("hidden");
+        summaryEl.innerHTML = `
+          <strong>${groupName} Summary:</strong> ${totalScore} / ${totalItems} (${pct.toFixed(1)}%) —
+          <span class="${allPassed ? "result-pass-text" : "result-fail-text"}">
+            ${allPassed ? `${groupName} PASSED` : `${groupName} FAILED`}
+          </span>
+          <button type="button" class="review-wrong-btn" data-review-group="${groupName}">
+            Review Wrong (${totalWrong})
+          </button>
+        `;
+
+        summaryEl.querySelector(".review-wrong-btn").addEventListener("click", () => {
+          renderWrongReview(groupName);
+        });
+      } else {
+        summaryEl.classList.add("hidden");
+        summaryEl.innerHTML = "";
+      }
+    }
+
+    function renderSectionHub() {
+      document.getElementById("page-exam").classList.add("hidden");
+      document.getElementById("page-review").classList.add("hidden");
+      document.getElementById("page-sections").classList.remove("hidden");
+
+      renderGroupTable("GELLY", "gelly-table-body", "gelly-progress", "gelly-summary");
+      renderGroupTable("TEKNIK", "teknik-table-body", "teknik-progress", "teknik-summary");
+    }
+
+    function renderWrongReview(groupName) {
+      document.getElementById("page-sections").classList.add("hidden");
+      document.getElementById("page-exam").classList.add("hidden");
+      document.getElementById("page-review").classList.remove("hidden");
+
+      const container = document.getElementById("review-container");
+      container.innerHTML = "";
+
+      const sections = SECTION_GROUPS[groupName] || ALL_SECTIONS;
+      let allWrong = [];
+      sections.forEach((secObj) => {
+        const r = resultsBySection[secObj.label];
+        if (r && r.wrongItems) {
+          allWrong = allWrong.concat(r.wrongItems);
+        }
+      });
+
+      document.getElementById("review-header-title").textContent =
+        `${groupName} Incorrect Answers Review (${allWrong.length} Items)`;
+
+      if (allWrong.length === 0) {
+        container.innerHTML = `<p><strong>Congratulations! You answered every ${groupName} question correctly.</strong></p>`;
+        return;
+      }
+
+      allWrong.forEach((item, i) => {
+        const card = document.createElement("div");
+        card.className = "wrong-review-card";
+        card.innerHTML = `
+          <div class="review-sec-badge">Competence: ${item.sec}</div>
+          <div class="question-text">${i + 1}. ${item.q}</div>
+          <div class="ans-wrong">Your Answer: ${item.yourAnswer}</div>
+          <div class="ans-correct">Correct Answer: ${item.correctAnswer}</div>
+        `;
+        container.appendChild(card);
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    function startSection(secName) {
+      if (resultsBySection[secName]) return;
+      currentSectionLabel = secName;
+      isCurrentSubmitted = false;
+
+      activeExamQuestions = getQuestionsForSection(secName);
+
+      document.getElementById("page-sections").classList.add("hidden");
+      document.getElementById("page-exam").classList.remove("hidden");
+      document.getElementById("active-section-title").textContent =
+        `Competence: ${secName} (${activeExamQuestions.length} Questions)`;
+      document.getElementById("submit-btn").disabled = false;
+
+      const container = document.getElementById("questions-container");
+      container.innerHTML = "";
+
+      activeExamQuestions.forEach((item, qIdx) => {
+        const div = document.createElement("div");
+        div.className = "question-block";
+
+        const title = document.createElement("div");
+        title.className = "question-text";
+        title.textContent = `${qIdx + 1}. ${item.q}`;
+        div.appendChild(title);
+
+        item.options.forEach((opt, oIdx) => {
+          const label = document.createElement("label");
+          label.className = "choice-label";
+          label.id = `opt-${qIdx}-${oIdx}`;
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `q_${qIdx}`;
+          radio.value = oIdx;
+
+          label.appendChild(radio);
+          label.appendChild(document.createTextNode(opt.text));
+          div.appendChild(label);
+        });
+
+        container.appendChild(div);
+      });
+
+      window.scrollTo(0, 0);
+    }
+
+    document.getElementById("exam-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (isCurrentSubmitted || !currentSectionLabel) return;
+
+      const unanswered = activeExamQuestions.filter((_, qIdx) => {
+        return !document.querySelector(`input[name="q_${qIdx}"]:checked`);
+      }).length;
+
+      const msgEl = document.getElementById("modal-message");
+      if (unanswered > 0) {
+        msgEl.textContent = `You have ${unanswered} unanswered question(s). Are you sure you want to submit? You cannot retake this section once submitted.`;
+      } else {
+        msgEl.textContent = "Are you sure you want to submit this section? You will not be able to retake it once submitted.";
+      }
+
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    });
+
+    document.getElementById("modal-cancel-btn").addEventListener("click", function () {
+      document.getElementById("confirm-modal").classList.add("hidden");
+    });
+
+    document.getElementById("modal-confirm-btn").addEventListener("click", function () {
+      document.getElementById("confirm-modal").classList.add("hidden");
+      if (isCurrentSubmitted || !currentSectionLabel) return;
+      isCurrentSubmitted = true;
+
+      let score = 0;
+      let wrongItems = [];
+
+      activeExamQuestions.forEach((item, qIdx) => {
+        const chosen = document.querySelector(`input[name="q_${qIdx}"]:checked`);
+        const chosenIdx = chosen ? Number(chosen.value) : -1;
+        const correctOpt = item.options.find((o) => o.isCorrect);
+
+        if (chosenIdx !== -1 && item.options[chosenIdx].isCorrect) {
+          score++;
+        } else {
+          wrongItems.push({
+            sec: currentSectionLabel,
+            q: item.q,
+            yourAnswer: chosenIdx !== -1 ? item.options[chosenIdx].text : "(No answer selected)",
+            correctAnswer: correctOpt ? correctOpt.text : ""
+          });
+        }
+      });
+
+      const total = activeExamQuestions.length;
+      const pct = total > 0 ? (score / total) * 100 : 0;
+      const passed = pct >= PASSING_THRESHOLD;
+
+      resultsBySection[currentSectionLabel] = {
+        score,
+        total,
+        pct,
+        passed,
+        wrongItems
+      };
+
+      saveProgress();
+      renderSectionHub();
+    });
+
+    document.getElementById("back-from-review-btn").addEventListener("click", function () {
+      renderSectionHub();
+    });
+
+    document.getElementById("reset-all-btn").addEventListener("click", function () {
+      resultsBySection = {};
+      localStorage.removeItem(STORAGE_KEY);
+      currentSectionLabel = null;
+      isCurrentSubmitted = false;
+      renderSectionHub();
+    });
+
+    renderSectionHub();
+    loadAllCsvQuestions();
+  </script>
+</body>
+</html>
