@@ -2,61 +2,63 @@
 <html lang="en" data-theme="white">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GOC Mock Exam</title>
   <link rel="icon" type="image/png" href="logo.png">
   <style>
     :root,
     [data-theme="white"] {
-      --bg-page: #ffffff;
-      --bg-surface: #f7f7f9;
-      --bg-surface-hover: #eef2f7;
+      --bg-page: #fafafa;
+      --bg-surface: #f4f5f7;
+      --bg-surface-hover: #eceef2;
       --bg-card: #ffffff;
-      --bg-header-th: #f2f2f2;
-      --bg-disabled: #f4f4f6;
-      --bg-submitted: #eef5fc;
+      --bg-header-th: #f8f9fb;
+      --bg-disabled: #f3f4f6;
+      --bg-submitted: #e8f1fb;
       --bg-wrong-card: #fffafa;
       --bg-modal-overlay: rgba(0, 0, 0, 0.45);
-      --text-primary: #111111;
-      --text-secondary: #4f5560;
-      --text-muted: #7a808c;
-      --text-submitted: #1a4d80;
-      --border-strong: #888888;
-      --border-subtle: #d6d8de;
+      --text-primary: #111827;
+      --text-secondary: #525866;
+      --text-muted: #9ca3af;
+      --text-submitted: #1d4ed8;
+      --border-strong: #d1d5db;
+      --border-subtle: #e5e7eb;
       --border-divider: #e5e7eb;
-      --btn-border: #444444;
-      --btn-hover: #eef4ff;
+      --btn-border: #cbd5e1;
+      --btn-hover: #f1f5f9;
       --accent-bg: #1a56db;
       --accent-border: #1545b0;
       --accent-text: #ffffff;
-      --pass-bg: #1e7e34;
+      --pass-bg: #15803d;
       --pass-text: #ffffff;
-      --pass-inline: #1e7e34;
-      --fail-bg: #c82333;
+      --pass-inline: #15803d;
+      --fail-bg: #b91c1c;
       --fail-text: #ffffff;
-      --fail-inline: #c82333;
+      --fail-inline: #b91c1c;
+      --shadow-subtle: 0 1px 2px rgba(17, 24, 39, 0.04);
       --shadow-modal: 0 8px 24px rgba(0, 0, 0, 0.22);
       --swatch-border: rgba(0, 0, 0, 0.22);
     }
 
     [data-theme="sepia"] {
-      --bg-page: #f8f1e3;
-      --bg-surface: #efe5d1;
-      --bg-surface-hover: #e7dac0;
-      --bg-card: #fbf6ec;
-      --bg-header-th: #e9ddc5;
-      --bg-disabled: #ebe1cd;
-      --bg-submitted: #e4ecf2;
+      --bg-page: #f6efe2;
+      --bg-surface: #efe5d3;
+      --bg-surface-hover: #e6d8be;
+      --bg-card: #fbf7ef;
+      --bg-header-th: #f2e8d5;
+      --bg-disabled: #ece2cf;
+      --bg-submitted: #e3ecf2;
       --bg-wrong-card: #fdf3f0;
       --bg-modal-overlay: rgba(58, 43, 22, 0.45);
       --text-primary: #3b2e1e;
       --text-secondary: #63513a;
-      --text-muted: #8a765c;
+      --text-muted: #9b876c;
       --text-submitted: #244e70;
-      --border-strong: #9c8668;
-      --border-subtle: #d6c5a7;
+      --border-strong: #cbb99b;
+      --border-subtle: #dfd0b4;
       --border-divider: #e3d5bc;
-      --btn-border: #6e593e;
-      --btn-hover: #e6d8be;
+      --btn-border: #c4b191;
+      --btn-hover: #ede0c7;
       --accent-bg: #8a5319;
       --accent-border: #6d4112;
       --accent-text: #fffaf0;
@@ -66,61 +68,63 @@
       --fail-bg: #b52b27;
       --fail-text: #ffffff;
       --fail-inline: #b52b27;
+      --shadow-subtle: 0 1px 2px rgba(59, 46, 30, 0.05);
       --shadow-modal: 0 8px 24px rgba(58, 43, 22, 0.24);
       --swatch-border: rgba(59, 46, 30, 0.28);
     }
 
     [data-theme="gray"] {
-      --bg-page: #3a3d42;
-      --bg-surface: #454950;
-      --bg-surface-hover: #50555e;
-      --bg-card: #41454c;
-      --bg-header-th: #32353a;
-      --bg-disabled: #34373c;
-      --bg-submitted: #354759;
+      --bg-page: #313439;
+      --bg-surface: #3b3f46;
+      --bg-surface-hover: #464b54;
+      --bg-card: #373b41;
+      --bg-header-th: #2f3237;
+      --bg-disabled: #2e3136;
+      --bg-submitted: #324457;
       --bg-wrong-card: #49393c;
       --bg-modal-overlay: rgba(15, 17, 20, 0.6);
-      --text-primary: #eceef2;
-      --text-secondary: #c7cdd6;
-      --text-muted: #9aa2ae;
+      --text-primary: #f1f3f6;
+      --text-secondary: #c2c8d1;
+      --text-muted: #88919e;
       --text-submitted: #9ec5eb;
-      --border-strong: #6c727d;
-      --border-subtle: #565b64;
+      --border-strong: #525862;
+      --border-subtle: #454a53;
       --border-divider: #4c515a;
-      --btn-border: #9aa2ae;
-      --btn-hover: #4e535c;
+      --btn-border: #59606b;
+      --btn-hover: #454a54;
       --accent-bg: #4b83d8;
       --accent-border: #3a6bb5;
       --accent-text: #ffffff;
-      --pass-bg: #258a3e;
+      --pass-bg: #22863a;
       --pass-text: #ffffff;
       --pass-inline: #5cd67b;
       --fail-bg: #c93240;
       --fail-text: #ffffff;
       --fail-inline: #ff7b88;
+      --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.16);
       --shadow-modal: 0 10px 28px rgba(0, 0, 0, 0.45);
       --swatch-border: rgba(255, 255, 255, 0.28);
     }
 
     [data-theme="dark"] {
-      --bg-page: #141518;
-      --bg-surface: #1d1f24;
-      --bg-surface-hover: #262930;
-      --bg-card: #191b20;
-      --bg-header-th: #202329;
-      --bg-disabled: #17191d;
-      --bg-submitted: #1c2c3d;
+      --bg-page: #111317;
+      --bg-surface: #191c22;
+      --bg-surface-hover: #22262f;
+      --bg-card: #16191f;
+      --bg-header-th: #1b1e25;
+      --bg-disabled: #13161b;
+      --bg-submitted: #19293b;
       --bg-wrong-card: #26191c;
       --bg-modal-overlay: rgba(0, 0, 0, 0.72);
-      --text-primary: #e6e8ed;
-      --text-secondary: #b4bac6;
-      --text-muted: #7f8694;
+      --text-primary: #eceff4;
+      --text-secondary: #9aa3b2;
+      --text-muted: #666e7d;
       --text-submitted: #85b8eb;
-      --border-strong: #494e59;
-      --border-subtle: #2e323b;
+      --border-strong: #2d323d;
+      --border-subtle: #232730;
       --border-divider: #262930;
-      --btn-border: #7f8694;
-      --btn-hover: #252830;
+      --btn-border: #343a46;
+      --btn-hover: #21252e;
       --accent-bg: #3b78d8;
       --accent-border: #2c5fb0;
       --accent-text: #ffffff;
@@ -130,19 +134,29 @@
       --fail-bg: #bd2b3a;
       --fail-text: #ffffff;
       --fail-inline: #ff7583;
+      --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.28);
       --shadow-modal: 0 10px 30px rgba(0, 0, 0, 0.65);
       --swatch-border: rgba(255, 255, 255, 0.28);
     }
 
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 12.5px;
       line-height: 1.5;
       color: var(--text-primary);
       background: var(--bg-page);
-      margin: 20px 28px;
+      margin: 24px 32px;
       text-align: left;
       transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .home-wrap {
+      max-width: 1360px;
+      margin: 0 auto;
     }
 
     .header-bar {
@@ -151,26 +165,27 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin: 0 0 14px 0;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--border-strong);
+      margin: 0 0 16px 0;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .header-brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
     }
 
     .exam-logo {
-      height: 36px;
+      height: 34px;
       width: auto;
       object-fit: contain;
     }
 
     h1.exam-title {
-      font-size: 20px;
-      font-weight: bold;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
       margin: 0;
       color: var(--text-primary);
     }
@@ -178,18 +193,18 @@
     .theme-switcher {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 8px;
-      background: var(--bg-surface);
+      gap: 3px;
+      padding: 3px 6px;
+      background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 999px;
     }
 
     .theme-label {
       font-size: 11px;
-      font-weight: bold;
+      font-weight: 600;
       color: var(--text-secondary);
-      margin-right: 2px;
+      padding: 0 5px;
     }
 
     .theme-btn {
@@ -198,7 +213,7 @@
       gap: 5px;
       padding: 3px 9px;
       font-size: 11px;
-      font-weight: bold;
+      font-weight: 600;
       color: var(--text-secondary);
       background: transparent;
       border: 1px solid transparent;
@@ -214,13 +229,13 @@
 
     .theme-btn.active {
       color: var(--text-primary);
-      background: var(--bg-card);
+      background: var(--bg-surface);
       border-color: var(--border-strong);
     }
 
     .theme-swatch {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       border: 1px solid var(--swatch-border);
       display: inline-block;
@@ -235,96 +250,256 @@
     button,
     input,
     select {
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: inherit;
       font-size: 12px;
       color: var(--text-primary);
     }
 
-    input[type="number"] {
+    .home-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 9px 14px;
+      margin-bottom: 18px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 3px;
-      padding: 2px 5px;
+      border-radius: 8px;
+      box-shadow: var(--shadow-subtle);
     }
 
-    .toolbar {
-      margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-subtle);
+    .toolbar-options {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .toolbar-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .toolbar-check input[type="checkbox"] {
+      accent-color: var(--accent-bg);
+      cursor: pointer;
+    }
+
+    .toolbar-limit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    input[type="number"] {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 3px 7px;
+      width: 58px;
+    }
+
+    .home-subbar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .section-heading {
       font-size: 13px;
-      font-weight: bold;
-      margin: 14px 0 6px 0;
+      font-weight: 700;
+      margin: 0;
       color: var(--text-primary);
     }
 
-    .tables-grid {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      gap: 28px;
-      margin-top: 10px;
+    .loader-meta {
+      font-size: 11.5px;
+      color: var(--text-secondary);
     }
 
-    .table-column {
-      flex: 1 1 380px;
-      max-width: 580px;
-      min-width: 300px;
+    /* Collapsible 3-Column Grid */
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 1080px) {
+      .tables-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        margin: 16px;
+      }
+      .tables-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .group-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      box-shadow: var(--shadow-subtle);
+      overflow: hidden;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .group-card.is-collapsed:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    /* Expanded (compact header bar) */
+    .group-toggle-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      min-height: 44px;
+      background: var(--bg-header-th);
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      transition: padding 0.2s ease, min-height 0.2s ease, background-color 0.15s ease;
+    }
+
+    .group-toggle-btn:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    .group-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-chevron {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--text-secondary);
+      transition: transform 0.18s ease;
     }
 
     .group-title {
-      font-size: 13px;
-      font-weight: bold;
-      margin: 0 0 8px 0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin: 0;
       color: var(--text-primary);
+      transition: font-size 0.2s ease;
+    }
+
+    .group-progress {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    /* Collapsed (large centered tile) */
+    .group-card.is-collapsed .group-toggle-btn {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 156px;
+      padding: 28px 20px;
+      gap: 10px;
+    }
+
+    .group-card.is-collapsed .group-title-wrap {
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .group-card.is-collapsed .group-chevron {
+      transform: rotate(-90deg);
+      font-size: 13px;
+    }
+
+    .group-card.is-collapsed .group-title {
+      font-size: 16px;
+      letter-spacing: 0.03em;
+    }
+
+    .group-card.is-collapsed .group-progress {
+      font-size: 12px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .group-dropdown-body {
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .group-card.is-collapsed .group-dropdown-body {
+      display: none;
     }
 
     table.section-table {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 10px;
-      background: var(--bg-card);
-    }
-
-    table.section-table th,
-    table.section-table td {
-      border: 1px solid var(--border-strong);
-      padding: 8px 12px;
-      text-align: left;
-      vertical-align: middle;
     }
 
     table.section-table th {
-      background-color: var(--bg-header-th);
-      font-weight: bold;
-      color: var(--text-primary);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
     }
 
-    .group-progress {
-      font-weight: bold;
-      margin-top: 6px;
+    table.section-table th:last-child {
+      text-align: center;
     }
 
-    .group-summary {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-subtle);
+    table.section-table td {
+      padding: 7px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    table.section-table tbody tr:last-child td {
+      border-bottom: none;
     }
 
     .comp-btn {
       background: var(--bg-surface);
       border: 1px solid var(--btn-border);
-      padding: 4px 10px;
+      padding: 5px 11px;
       cursor: pointer;
-      font-weight: bold;
+      font-weight: 600;
       color: var(--text-primary);
-      border-radius: 3px;
+      border-radius: 6px;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
     }
 
     .comp-btn:hover:not(:disabled) {
       background-color: var(--btn-hover);
+      border-color: var(--border-strong);
     }
 
     .comp-btn:disabled,
@@ -333,33 +508,67 @@
       border-color: var(--border-subtle) !important;
       background-color: var(--bg-disabled) !important;
       cursor: not-allowed;
-      text-decoration: none;
     }
 
     .status-cell {
-      font-weight: bold;
-      width: 190px;
+      font-weight: 700;
+      width: 155px;
       text-align: center !important;
     }
 
-    .cell-pending {
-      color: var(--text-secondary);
-      background-color: var(--bg-card);
+    .status-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
-    .cell-submitted {
+    .cell-pending .status-badge {
+      color: var(--text-secondary);
+      background-color: var(--bg-surface);
+    }
+
+    .cell-submitted .status-badge {
       color: var(--text-submitted);
       background-color: var(--bg-submitted);
     }
 
-    .cell-passed {
-      background-color: var(--pass-bg) !important;
-      color: var(--pass-text) !important;
+    .cell-passed .status-badge {
+      background-color: var(--pass-bg);
+      color: var(--pass-text);
     }
 
-    .cell-failed {
-      background-color: var(--fail-bg) !important;
-      color: var(--fail-text) !important;
+    .cell-failed .status-badge {
+      background-color: var(--fail-bg);
+      color: var(--fail-text);
+    }
+
+    .group-summary {
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12px;
+    }
+
+    .summary-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .summary-line:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Original Exam & Review Styling */
+    .exam-toolbar {
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .question-block {
@@ -391,24 +600,26 @@
     #submit-btn,
     #reset-all-btn,
     #back-from-review-btn {
-      margin-top: 10px;
-      padding: 6px 16px;
+      padding: 5px 14px;
       cursor: pointer;
       background: var(--bg-surface);
       border: 1px solid var(--btn-border);
-      border-radius: 3px;
+      border-radius: 6px;
       color: var(--text-primary);
+      font-weight: 600;
     }
 
-    #back-from-review-btn {
-      margin-top: 0;
-      padding: 4px 12px;
+    #submit-btn {
+      margin-top: 10px;
+      padding: 6px 16px;
+      font-weight: normal;
     }
 
     #submit-btn:hover,
     #reset-all-btn:hover,
     #back-from-review-btn:hover {
       background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
     }
 
     .result-pass-text {
@@ -426,10 +637,10 @@
       padding: 4px 10px;
       cursor: pointer;
       font-weight: bold;
-      background-color: var(--bg-surface);
+      background-color: var(--bg-card);
       color: var(--text-primary);
       border: 1px solid var(--btn-border);
-      border-radius: 3px;
+      border-radius: 6px;
     }
 
     .review-wrong-btn:hover {
@@ -468,6 +679,7 @@
       display: none !important;
     }
 
+    /* Custom Modal Dialog */
     .modal-overlay {
       position: fixed;
       top: 0;
@@ -485,7 +697,7 @@
       background: var(--bg-card);
       color: var(--text-primary);
       border: 1px solid var(--border-strong);
-      border-radius: 4px;
+      border-radius: 8px;
       padding: 20px 24px;
       width: 340px;
       max-width: 90%;
@@ -512,7 +724,7 @@
       padding: 5px 14px;
       margin-left: 8px;
       cursor: pointer;
-      border-radius: 3px;
+      border-radius: 6px;
     }
 
     #modal-cancel-btn {
@@ -535,15 +747,15 @@
 </head>
 <body>
 
-  <!-- PAGE 1: SECTION SELECTOR -->
-  <div id="page-sections">
+  <!-- PAGE 1: SECTION SELECTOR (HOMEPAGE) -->
+  <div id="page-sections" class="home-wrap">
     <div class="header-bar">
       <div class="header-brand">
         <img src="logo.png" alt="Logo" class="exam-logo" onerror="this.style.display='none'" />
         <h1 class="exam-title">GOC Mock Exam</h1>
       </div>
       <div class="theme-switcher" role="group" aria-label="Reading theme">
-        <span class="theme-label">Theme:</span>
+        <span class="theme-label">Theme</span>
         <button type="button" class="theme-btn active" data-theme-choice="white" aria-pressed="true">
           <span class="theme-swatch swatch-white" aria-hidden="true"></span>White
         </button>
@@ -559,73 +771,95 @@
       </div>
     </div>
 
-    <div class="toolbar">
-      <label><input type="checkbox" id="shuffle-q" checked /> Shuffle Questions</label>
-      &nbsp;
-      <label><input type="checkbox" id="shuffle-c" checked /> Shuffle Choices</label>
-      &nbsp;
-      <label>Limit per section: <input type="number" id="limit-input" min="1" placeholder="All" style="width: 55px;" /></label>
-      &nbsp;
+    <div class="home-toolbar">
+      <div class="toolbar-options">
+        <label class="toolbar-check"><input type="checkbox" id="shuffle-q" checked /> Shuffle Questions</label>
+        <label class="toolbar-check"><input type="checkbox" id="shuffle-c" checked /> Shuffle Choices</label>
+        <label class="toolbar-limit">Limit per section: <input type="number" id="limit-input" min="1" placeholder="All" /></label>
+      </div>
       <button type="button" id="reset-all-btn">Reset All Progress</button>
     </div>
 
-    <div class="section-heading">Select Competence Section (Passing Grade: 70% per Section)</div>
-    <div id="loader-status" style="margin-bottom: 10px; font-style: italic; color: var(--text-secondary);"></div>
+    <div class="home-subbar">
+      <div class="section-heading">Select Competence Section (Passing Grade: 70% per Section)</div>
+      <div id="loader-status" class="loader-meta"></div>
+    </div>
 
     <div class="tables-grid">
-      <!-- TABLE 1: GELLY C1 -->
-      <div class="table-column">
-        <div class="group-title">GELLY C1</div>
-        <table class="section-table">
-          <thead>
-            <tr>
-              <th>Competence</th>
-              <th style="width: 190px; text-align: center;">Status / Result</th>
-            </tr>
-          </thead>
-          <tbody id="gelly-table-body"></tbody>
-        </table>
-        <div id="gelly-progress" class="group-progress"></div>
-        <div id="gelly-summary" class="group-summary hidden"></div>
+      <!-- DROPDOWN CARD 1: GELLY C1 -->
+      <div class="group-card is-collapsed" data-group-card="GELLY_C1">
+        <button type="button" class="group-toggle-btn" aria-expanded="false" aria-controls="gelly-dropdown-body">
+          <span class="group-title-wrap">
+            <span class="group-chevron" aria-hidden="true">▾</span>
+            <span class="group-title">GELLY C1</span>
+          </span>
+          <span id="gelly-progress" class="group-progress">0 / 6</span>
+        </button>
+        <div id="gelly-dropdown-body" class="group-dropdown-body">
+          <table class="section-table">
+            <thead>
+              <tr>
+                <th>Competence</th>
+                <th>Status / Result</th>
+              </tr>
+            </thead>
+            <tbody id="gelly-table-body"></tbody>
+          </table>
+          <div id="gelly-summary" class="group-summary hidden"></div>
+        </div>
       </div>
 
-      <!-- TABLE 2: GELLY ADDITIONAL / C2 / EXTRA -->
-      <div class="table-column">
-        <div class="group-title">GELLY ADDITIONAL / C2 / EXTRA</div>
-        <table class="section-table">
-          <thead>
-            <tr>
-              <th>Competence</th>
-              <th style="width: 190px; text-align: center;">Status / Result</th>
-            </tr>
-          </thead>
-          <tbody id="gelly-extra-table-body"></tbody>
-        </table>
-        <div id="gelly-extra-progress" class="group-progress"></div>
-        <div id="gelly-extra-summary" class="group-summary hidden"></div>
+      <!-- DROPDOWN CARD 2: GELLY ADDITIONAL / C2 / EXTRA -->
+      <div class="group-card is-collapsed" data-group-card="GELLY_EXTRA">
+        <button type="button" class="group-toggle-btn" aria-expanded="false" aria-controls="gelly-extra-dropdown-body">
+          <span class="group-title-wrap">
+            <span class="group-chevron" aria-hidden="true">▾</span>
+            <span class="group-title">GELLY ADDITIONAL / C2 / EXTRA</span>
+          </span>
+          <span id="gelly-extra-progress" class="group-progress">0 / 5</span>
+        </button>
+        <div id="gelly-extra-dropdown-body" class="group-dropdown-body">
+          <table class="section-table">
+            <thead>
+              <tr>
+                <th>Competence</th>
+                <th>Status / Result</th>
+              </tr>
+            </thead>
+            <tbody id="gelly-extra-table-body"></tbody>
+          </table>
+          <div id="gelly-extra-summary" class="group-summary hidden"></div>
+        </div>
       </div>
 
-      <!-- TABLE 3: TEKNIK -->
-      <div class="table-column">
-        <div class="group-title">TEKNIK</div>
-        <table class="section-table">
-          <thead>
-            <tr>
-              <th>Competence</th>
-              <th style="width: 190px; text-align: center;">Status / Result</th>
-            </tr>
-          </thead>
-          <tbody id="teknik-table-body"></tbody>
-        </table>
-        <div id="teknik-progress" class="group-progress"></div>
-        <div id="teknik-summary" class="group-summary hidden"></div>
+      <!-- DROPDOWN CARD 3: TEKNIK -->
+      <div class="group-card is-collapsed" data-group-card="TEKNIK">
+        <button type="button" class="group-toggle-btn" aria-expanded="false" aria-controls="teknik-dropdown-body">
+          <span class="group-title-wrap">
+            <span class="group-chevron" aria-hidden="true">▾</span>
+            <span class="group-title">TEKNIK</span>
+          </span>
+          <span id="teknik-progress" class="group-progress">0 / 7</span>
+        </button>
+        <div id="teknik-dropdown-body" class="group-dropdown-body">
+          <table class="section-table">
+            <thead>
+              <tr>
+                <th>Competence</th>
+                <th>Status / Result</th>
+              </tr>
+            </thead>
+            <tbody id="teknik-table-body"></tbody>
+          </table>
+          <div id="teknik-summary" class="group-summary hidden"></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- PAGE 2: SINGLE-SECTION EXAM VIEW -->
+  <!-- PAGE 2: SINGLE-SECTION EXAM VIEW (ORIGINAL STYLE) -->
   <div id="page-exam" class="hidden">
-    <div class="toolbar">
+    <div class="exam-toolbar">
       <span id="active-section-title" style="font-weight: bold;"></span>
       &nbsp;&nbsp;|&nbsp;&nbsp;
       <span>Finish all questions and click Submit below.</span>
@@ -637,9 +871,9 @@
     </form>
   </div>
 
-  <!-- PAGE 3: REVIEW INCORRECT ANSWERS -->
+  <!-- PAGE 3: REVIEW INCORRECT ANSWERS (ORIGINAL STYLE) -->
   <div id="page-review" class="hidden">
-    <div class="toolbar">
+    <div class="exam-toolbar">
       <button type="button" id="back-from-review-btn">← Back to Results</button>
       &nbsp;&nbsp;|&nbsp;&nbsp;
       <span id="review-header-title" style="font-weight: bold;">Incorrect Answers Review</span>
@@ -697,6 +931,14 @@
     });
 
     applyTheme(loadSavedTheme());
+
+    document.querySelectorAll(".group-toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".group-card");
+        const isCollapsed = card.classList.toggle("is-collapsed");
+        btn.setAttribute("aria-expanded", String(!isCollapsed));
+      });
+    });
 
     const PASSING_THRESHOLD = 70;
     const STORAGE_KEY = "goc_mock_exam_progress_v4";
@@ -886,7 +1128,7 @@
 
     async function loadAllCsvQuestions() {
       const statusEl = document.getElementById("loader-status");
-      statusEl.textContent = "Loading question banks from questions/...";
+      statusEl.textContent = "Loading question banks...";
       failedCsvFiles = [];
 
       const results = await Promise.all(
@@ -910,7 +1152,7 @@
       if (failedCsvFiles.length > 0) {
         statusEl.innerHTML = `<span class="result-fail-text">Could not load ${failedCsvFiles.length} CSV file(s):</span> ${failedCsvFiles.join(", ")}. (If opening locally, use a local server instead of file://.)`;
       } else {
-        statusEl.textContent = `Loaded ${QUESTION_BANK.length} questions across ${ALL_SECTIONS.length} CSV files.`;
+        statusEl.textContent = `Loaded ${QUESTION_BANK.length.toLocaleString()} questions across ${ALL_SECTIONS.length} CSV files`;
       }
 
       renderSectionHub();
@@ -987,29 +1229,31 @@
 
         const tdStatus = document.createElement("td");
         tdStatus.className = "status-cell";
+        const badge = document.createElement("span");
+        badge.className = "status-badge";
 
         if (!result) {
           tdStatus.classList.add("cell-pending");
-          tdStatus.textContent = "Not Started";
+          badge.textContent = "Not Started";
         } else if (!isSectionScoreRevealed(secName, sections)) {
           tdStatus.classList.add("cell-submitted");
-          tdStatus.textContent = "Submitted";
+          badge.textContent = "Submitted";
         } else if (result.passed) {
           tdStatus.classList.add("cell-passed");
-          tdStatus.textContent = `PASSED (${result.score}/${result.total} - ${result.pct.toFixed(1)}%)`;
+          badge.textContent = `PASSED (${result.score}/${result.total} · ${result.pct.toFixed(1)}%)`;
         } else {
           tdStatus.classList.add("cell-failed");
-          tdStatus.textContent = `FAILED (${result.score}/${result.total} - ${result.pct.toFixed(1)}%)`;
+          badge.textContent = `FAILED (${result.score}/${result.total} · ${result.pct.toFixed(1)}%)`;
         }
 
+        tdStatus.appendChild(badge);
         tr.appendChild(tdComp);
         tr.appendChild(tdStatus);
         tbody.appendChild(tr);
       });
 
       const totalCompleted = sections.filter((s) => Boolean(resultsBySection[s.label])).length;
-      document.getElementById(progressId).textContent =
-        `${groupHeading} Completed: ${totalCompleted} of ${sections.length}`;
+      document.getElementById(progressId).textContent = `${totalCompleted} / ${sections.length}`;
 
       const summaryEl = document.getElementById(summaryId);
       const summaryBlocks = [];
@@ -1035,11 +1279,13 @@
         const scopeKey = `${groupKey}_COUPLED`;
 
         summaryBlocks.push(`
-          <div style="margin-bottom: 6px;">
-            <strong>${summaryLabel} Summary:</strong> ${totalScore} / ${totalItems} (${pct.toFixed(1)}%) —
-            <span class="${allPassed ? "result-pass-text" : "result-fail-text"}">
-              ${allPassed ? "PASSED" : "FAILED"}
-            </span>
+          <div class="summary-line">
+            <div>
+              <strong>${summaryLabel}:</strong> ${totalScore}/${totalItems} (${pct.toFixed(1)}%) —
+              <span class="${allPassed ? "result-pass-text" : "result-fail-text"}">
+                ${allPassed ? "PASSED" : "FAILED"}
+              </span>
+            </div>
             <button type="button" class="review-wrong-btn" data-review-scope="${scopeKey}">
               Review Wrong (${totalWrong})
             </button>
@@ -1052,11 +1298,13 @@
         if (!r) return;
         const wrongCount = r.wrongItems ? r.wrongItems.length : 0;
         summaryBlocks.push(`
-          <div style="margin-bottom: 6px;">
-            <strong>${secObj.label}:</strong> ${r.score} / ${r.total} (${r.pct.toFixed(1)}%) —
-            <span class="${r.passed ? "result-pass-text" : "result-fail-text"}">
-              ${r.passed ? "PASSED" : "FAILED"}
-            </span>
+          <div class="summary-line">
+            <div>
+              <strong>${secObj.label}:</strong> ${r.score}/${r.total} (${r.pct.toFixed(1)}%) —
+              <span class="${r.passed ? "result-pass-text" : "result-fail-text"}">
+                ${r.passed ? "PASSED" : "FAILED"}
+              </span>
+            </div>
             <button type="button" class="review-wrong-btn" data-review-scope="${secObj.label}">
               Review Wrong (${wrongCount})
             </button>
