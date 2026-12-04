@@ -160,7 +160,7 @@ What channel is used for follow-on voice transmission if a VHF-DSC Distress aler
 Which of the following provides a unique automated system capable of addressing messages to pre-determined groups of ships or vessels in both fixed and variable geographic areas?,EGC,NAVTEX,AFRTS,NAVAREAS,A
 "Which of the following are the ""short rules"" of propagation necessary to select the appropriate frequency band?","Shorter Distance Higher Frequency, Daytime Higher Frequency","Shorter Distance Higher Frequency, Daytime = Lower Frequency","Shorter Distance Lower Frequency, Daytime Higher Frequency","Shorter Distance Lower Frequency, Daytime Lower Frequency",A
 "Your vessel is in GMDSS Sea Area A1, drifting ashore and you require a tow, what do you initially transmit by Ch. 70 DSC?",An all stations Urgency call,An All stations Station call,A Distress Alert Relay,An all stations Safety call,A
-"In the EGC SafetyNET service, what does coastal warnings type ""C"" refer to?",Navigational warnings,Meteorological warnings,ICE Report,Meteorological forecast,A
+"In the EGC SafetyNET service, what does coastal warnings type ""C"" refer to?",Navigational warnings,Meteorological warnings,ICE Report,Meteorological forecast,C
 Which type of GMDSS equipment is used for broadcasting navigational and meteorological warning to ships?,NAVTEX receiver,SART device,Inmarsat communication terminals,MF/HF radio equipment,A
 What is the propagation path used by HF signals from the SSB radio transceiver to achieve long range communications?,The sky wave,Direct wave,The ground wave,Space wave,A
 "To which of the following coastal warning types does ""A"" in the EGC SafetyNet service refer?",Navigational warnings,Meteorological forecasts,SATNAV system messages,Meteorological warnings,A
