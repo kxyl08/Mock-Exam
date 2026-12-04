@@ -260,7 +260,6 @@
       color: var(--text-primary);
     }
 
-    /* Side-by-side layout for GELLY and TEKNIK tables */
     .tables-grid {
       display: flex;
       flex-wrap: wrap;
@@ -270,8 +269,8 @@
     }
 
     .table-column {
-      flex: 1 1 420px;
-      max-width: 620px;
+      flex: 1 1 380px;
+      max-width: 580px;
       min-width: 300px;
     }
 
@@ -328,7 +327,6 @@
       background-color: var(--btn-hover);
     }
 
-    /* Greyed-out submitted section (no retake) */
     .comp-btn:disabled,
     .comp-submitted {
       color: var(--text-muted) !important;
@@ -338,7 +336,6 @@
       text-decoration: none;
     }
 
-    /* Status Cell States */
     .status-cell {
       font-weight: bold;
       width: 190px;
@@ -355,7 +352,6 @@
       background-color: var(--bg-submitted);
     }
 
-    /* Full box green on pass, red on fail once all sections in that group are finished */
     .cell-passed {
       background-color: var(--pass-bg) !important;
       color: var(--pass-text) !important;
@@ -366,7 +362,6 @@
       color: var(--fail-text) !important;
     }
 
-    /* Increased spacing between questions */
     .question-block {
       margin-bottom: 26px;
       padding-bottom: 14px;
@@ -473,7 +468,6 @@
       display: none !important;
     }
 
-    /* Custom Modal Dialog */
     .modal-overlay {
       position: fixed;
       top: 0;
@@ -545,7 +539,6 @@
   <div id="page-sections">
     <div class="header-bar">
       <div class="header-brand">
-        <!-- Replace logo.png with your logo file path if desired; hides automatically if missing -->
         <img src="logo.png" alt="Logo" class="exam-logo" onerror="this.style.display='none'" />
         <h1 class="exam-title">GOC Mock Exam</h1>
       </div>
@@ -580,9 +573,9 @@
     <div id="loader-status" style="margin-bottom: 10px; font-style: italic; color: var(--text-secondary);"></div>
 
     <div class="tables-grid">
-      <!-- LEFT TABLE: GELLY -->
+      <!-- TABLE 1: GELLY C1 -->
       <div class="table-column">
-        <div class="group-title">GELLY</div>
+        <div class="group-title">GELLY C1</div>
         <table class="section-table">
           <thead>
             <tr>
@@ -596,7 +589,23 @@
         <div id="gelly-summary" class="group-summary hidden"></div>
       </div>
 
-      <!-- RIGHT TABLE: TEKNIK -->
+      <!-- TABLE 2: GELLY ADDITIONAL / C2 / EXTRA -->
+      <div class="table-column">
+        <div class="group-title">GELLY ADDITIONAL / C2 / EXTRA</div>
+        <table class="section-table">
+          <thead>
+            <tr>
+              <th>Competence</th>
+              <th style="width: 190px; text-align: center;">Status / Result</th>
+            </tr>
+          </thead>
+          <tbody id="gelly-extra-table-body"></tbody>
+        </table>
+        <div id="gelly-extra-progress" class="group-progress"></div>
+        <div id="gelly-extra-summary" class="group-summary hidden"></div>
+      </div>
+
+      <!-- TABLE 3: TEKNIK -->
       <div class="table-column">
         <div class="group-title">TEKNIK</div>
         <table class="section-table">
@@ -690,17 +699,20 @@
     applyTheme(loadSavedTheme());
 
     const PASSING_THRESHOLD = 70;
-    const STORAGE_KEY = "goc_mock_exam_progress_v3";
+    const STORAGE_KEY = "goc_mock_exam_progress_v4";
     const QUESTIONS_FOLDER = "questions";
+    const INDEPENDENT_SECTIONS = new Set(["GELLY GOC C1 COMPLETE"]);
 
     const SECTION_GROUPS = {
-      GELLY: [
+      GELLY_C1: [
         { label: "GELLY GOC C1-1", file: "GELLY GOC C1-1.csv" },
         { label: "GELLY GOC C1-2", file: "GELLY GOC C1-2.csv" },
         { label: "GELLY GOC C1-3", file: "GELLY GOC C1-3.csv" },
         { label: "GELLY GOC C1-4", file: "GELLY GOC C1-4.csv" },
         { label: "GELLY GOC C1-5", file: "GELLY GOC C1-5.csv" },
-        { label: "GELLY GOC C1-6", file: "GELLY GOC C1-6.csv" },
+        { label: "GELLY GOC C1-6", file: "GELLY GOC C1-6.csv" }
+      ],
+      GELLY_EXTRA: [
         { label: "GELLY GOC C1 ADDITIONAL", file: "GELLY GOC C1 ADDITIONAL.csv" },
         { label: "GELLY GOC C1 COMPLETE", file: "GELLY GOC C1 COMPLETE.csv" },
         { label: "GELLY GOC C2", file: "GELLY GOC C2.csv" },
@@ -719,8 +731,9 @@
     };
 
     const ALL_SECTIONS = [
-      ...SECTION_GROUPS.GELLY.map((s) => ({ ...s, group: "GELLY" })),
-      ...SECTION_GROUPS.TEKNIK.map((s) => ({ ...s, group: "TEKNIK" }))
+      ...SECTION_GROUPS.GELLY_C1,
+      ...SECTION_GROUPS.GELLY_EXTRA,
+      ...SECTION_GROUPS.TEKNIK
     ];
 
     let QUESTION_BANK = [];
@@ -738,9 +751,7 @@
     function saveProgress() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(resultsBySection));
-      } catch (e) {
-        // Ignore storage quota/privacy errors
-      }
+      } catch (e) {}
     }
 
     let resultsBySection = loadProgress();
@@ -937,25 +948,28 @@
       });
     }
 
-    function isGroupComplete(groupName) {
-      const sections = SECTION_GROUPS[groupName] || [];
-      return sections.length > 0 && sections.every((s) => Boolean(resultsBySection[s.label]));
+    function isSectionScoreRevealed(secName, groupSections) {
+      if (!resultsBySection[secName]) return false;
+      if (INDEPENDENT_SECTIONS.has(secName)) return true;
+      const coupledSections = groupSections.filter((s) => !INDEPENDENT_SECTIONS.has(s.label));
+      return coupledSections.every((s) => Boolean(resultsBySection[s.label]));
     }
 
-    function renderGroupTable(groupName, tbodyId, progressId, summaryId) {
-      const sections = SECTION_GROUPS[groupName];
+    function renderGroupTable(groupKey, groupHeading, tbodyId, progressId, summaryId) {
+      const sections = SECTION_GROUPS[groupKey];
       const tbody = document.getElementById(tbodyId);
       tbody.innerHTML = "";
 
-      const completedCount = sections.filter((s) => Boolean(resultsBySection[s.label])).length;
-      const totalInGroup = sections.length;
-      const groupDone = completedCount === totalInGroup;
+      const coupledSections = sections.filter((s) => !INDEPENDENT_SECTIONS.has(s.label));
+      const independentInGroup = sections.filter((s) => INDEPENDENT_SECTIONS.has(s.label));
+
+      const coupledCompleted = coupledSections.filter((s) => Boolean(resultsBySection[s.label])).length;
+      const coupledDone = coupledSections.length > 0 && coupledCompleted === coupledSections.length;
 
       sections.forEach((secObj) => {
         const secName = secObj.label;
         const tr = document.createElement("tr");
         const result = resultsBySection[secName];
-        const secQuestionCount = QUESTION_BANK.filter((q) => q.sec === secName).length;
 
         const tdComp = document.createElement("td");
         const btn = document.createElement("button");
@@ -977,17 +991,15 @@
         if (!result) {
           tdStatus.classList.add("cell-pending");
           tdStatus.textContent = "Not Started";
-        } else if (!groupDone) {
+        } else if (!isSectionScoreRevealed(secName, sections)) {
           tdStatus.classList.add("cell-submitted");
           tdStatus.textContent = "Submitted";
+        } else if (result.passed) {
+          tdStatus.classList.add("cell-passed");
+          tdStatus.textContent = `PASSED (${result.score}/${result.total} - ${result.pct.toFixed(1)}%)`;
         } else {
-          if (result.passed) {
-            tdStatus.classList.add("cell-passed");
-            tdStatus.textContent = `PASSED (${result.score}/${result.total} - ${result.pct.toFixed(1)}%)`;
-          } else {
-            tdStatus.classList.add("cell-failed");
-            tdStatus.textContent = `FAILED (${result.score}/${result.total} - ${result.pct.toFixed(1)}%)`;
-          }
+          tdStatus.classList.add("cell-failed");
+          tdStatus.textContent = `FAILED (${result.score}/${result.total} - ${result.pct.toFixed(1)}%)`;
         }
 
         tr.appendChild(tdComp);
@@ -995,17 +1007,20 @@
         tbody.appendChild(tr);
       });
 
+      const totalCompleted = sections.filter((s) => Boolean(resultsBySection[s.label])).length;
       document.getElementById(progressId).textContent =
-        `${groupName} Completed: ${completedCount} of ${totalInGroup}`;
+        `${groupHeading} Completed: ${totalCompleted} of ${sections.length}`;
 
       const summaryEl = document.getElementById(summaryId);
-      if (groupDone) {
+      const summaryBlocks = [];
+
+      if (coupledDone) {
         let totalScore = 0;
         let totalItems = 0;
         let allPassed = true;
         let totalWrong = 0;
 
-        sections.forEach((secObj) => {
+        coupledSections.forEach((secObj) => {
           const r = resultsBySection[secObj.label];
           totalScore += r.score;
           totalItems += r.total;
@@ -1014,19 +1029,48 @@
         });
 
         const pct = totalItems > 0 ? (totalScore / totalItems) * 100 : 0;
-        summaryEl.classList.remove("hidden");
-        summaryEl.innerHTML = `
-          <strong>${groupName} Summary:</strong> ${totalScore} / ${totalItems} (${pct.toFixed(1)}%) —
-          <span class="${allPassed ? "result-pass-text" : "result-fail-text"}">
-            ${allPassed ? `${groupName} PASSED` : `${groupName} FAILED`}
-          </span>
-          <button type="button" class="review-wrong-btn" data-review-group="${groupName}">
-            Review Wrong (${totalWrong})
-          </button>
-        `;
+        const summaryLabel = independentInGroup.length > 0
+          ? `${groupHeading} (excl. ${independentInGroup.map((s) => s.label).join(", ")})`
+          : groupHeading;
+        const scopeKey = `${groupKey}_COUPLED`;
 
-        summaryEl.querySelector(".review-wrong-btn").addEventListener("click", () => {
-          renderWrongReview(groupName);
+        summaryBlocks.push(`
+          <div style="margin-bottom: 6px;">
+            <strong>${summaryLabel} Summary:</strong> ${totalScore} / ${totalItems} (${pct.toFixed(1)}%) —
+            <span class="${allPassed ? "result-pass-text" : "result-fail-text"}">
+              ${allPassed ? "PASSED" : "FAILED"}
+            </span>
+            <button type="button" class="review-wrong-btn" data-review-scope="${scopeKey}">
+              Review Wrong (${totalWrong})
+            </button>
+          </div>
+        `);
+      }
+
+      independentInGroup.forEach((secObj) => {
+        const r = resultsBySection[secObj.label];
+        if (!r) return;
+        const wrongCount = r.wrongItems ? r.wrongItems.length : 0;
+        summaryBlocks.push(`
+          <div style="margin-bottom: 6px;">
+            <strong>${secObj.label}:</strong> ${r.score} / ${r.total} (${r.pct.toFixed(1)}%) —
+            <span class="${r.passed ? "result-pass-text" : "result-fail-text"}">
+              ${r.passed ? "PASSED" : "FAILED"}
+            </span>
+            <button type="button" class="review-wrong-btn" data-review-scope="${secObj.label}">
+              Review Wrong (${wrongCount})
+            </button>
+          </div>
+        `);
+      });
+
+      if (summaryBlocks.length > 0) {
+        summaryEl.classList.remove("hidden");
+        summaryEl.innerHTML = summaryBlocks.join("");
+        summaryEl.querySelectorAll(".review-wrong-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            renderWrongReview(btn.getAttribute("data-review-scope"));
+          });
         });
       } else {
         summaryEl.classList.add("hidden");
@@ -1039,11 +1083,12 @@
       document.getElementById("page-review").classList.add("hidden");
       document.getElementById("page-sections").classList.remove("hidden");
 
-      renderGroupTable("GELLY", "gelly-table-body", "gelly-progress", "gelly-summary");
-      renderGroupTable("TEKNIK", "teknik-table-body", "teknik-progress", "teknik-summary");
+      renderGroupTable("GELLY_C1", "GELLY C1", "gelly-table-body", "gelly-progress", "gelly-summary");
+      renderGroupTable("GELLY_EXTRA", "GELLY ADDITIONAL / C2 / EXTRA", "gelly-extra-table-body", "gelly-extra-progress", "gelly-extra-summary");
+      renderGroupTable("TEKNIK", "TEKNIK", "teknik-table-body", "teknik-progress", "teknik-summary");
     }
 
-    function renderWrongReview(groupName) {
+    function renderWrongReview(scopeKey) {
       document.getElementById("page-sections").classList.add("hidden");
       document.getElementById("page-exam").classList.add("hidden");
       document.getElementById("page-review").classList.remove("hidden");
@@ -1051,7 +1096,20 @@
       const container = document.getElementById("review-container");
       container.innerHTML = "";
 
-      const sections = SECTION_GROUPS[groupName] || ALL_SECTIONS;
+      let sections = [];
+      let headerLabel = scopeKey;
+
+      if (scopeKey.endsWith("_COUPLED")) {
+        const groupKey = scopeKey.replace("_COUPLED", "");
+        sections = (SECTION_GROUPS[groupKey] || []).filter((s) => !INDEPENDENT_SECTIONS.has(s.label));
+        headerLabel = groupKey.replace("_", " ");
+      } else if (SECTION_GROUPS[scopeKey]) {
+        sections = SECTION_GROUPS[scopeKey];
+        headerLabel = scopeKey.replace("_", " ");
+      } else {
+        sections = ALL_SECTIONS.filter((s) => s.label === scopeKey);
+      }
+
       let allWrong = [];
       sections.forEach((secObj) => {
         const r = resultsBySection[secObj.label];
@@ -1061,10 +1119,10 @@
       });
 
       document.getElementById("review-header-title").textContent =
-        `${groupName} Incorrect Answers Review (${allWrong.length} Items)`;
+        `${headerLabel} Incorrect Answers Review (${allWrong.length} Items)`;
 
       if (allWrong.length === 0) {
-        container.innerHTML = `<p><strong>Congratulations! You answered every ${groupName} question correctly.</strong></p>`;
+        container.innerHTML = "<p><strong>Congratulations! You answered every question in this review correctly.</strong></p>";
         return;
       }
 
